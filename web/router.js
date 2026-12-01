@@ -1,3 +1,4 @@
+const MAX_PROMPT_CHARS = 100000;
 const WORD = "[\\p{L}\\p{N}_]";
 const TOKEN_RE = new RegExp(`${WORD}{2,}`, "gu");
 const WORDS_RE = new RegExp(`${WORD}+`, "gu");
@@ -141,7 +142,7 @@ export function loadRouter(model) {
   }
 
   function score(prompt) {
-    const d = difficulty(prompt);
+    const d = difficulty(String(prompt).slice(0, MAX_PROMPT_CHARS));
     let tier = 0;
     for (const cut of model.cuts) if (d >= cut) tier++;
     const energyJ = tiers[tier].j;
