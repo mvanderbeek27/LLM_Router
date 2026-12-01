@@ -1,0 +1,44 @@
+[
+  {
+    "prompt": "Which country is in the tropical region? Russia or England?",
+    "difficulty": -2.487,
+    "tier": 0,
+    "model": "qwen2.5:0.5b",
+    "energyJ": 72.9
+  },
+  {
+    "prompt": "What is the Coordinated Universal Time (UTC)?",
+    "difficulty": -1.423,
+    "tier": 0,
+    "model": "qwen2.5:0.5b",
+    "energyJ": 72.9
+  },
+  {
+    "prompt": "Describe the character development of Elizabeth Bennet in Jane Austen's Pride and Prejudice.",
+    "difficulty": -0.725,
+    "tier": 1,
+    "model": "llama3.2:1b",
+    "energyJ": 128.03
+  },
+  {
+    "prompt": "What does a state machine look like in c code?",
+    "difficulty": 0.589,
+    "tier": 2,
+    "model": "llama3.2:3b",
+    "energyJ": 221.77
+  },
+  {
+    "prompt": "Write a pantoum about rivers in the style of Langston Hughes.",
+    "difficulty": 2.115,
+    "tier": 3,
+    "model": "llama3.1:8b",
+    "energyJ": 486.6
+  },
+  {
+    "prompt": "Write a sonnet about time travel in the style of William Wordsworth.",
+    "difficulty": 2.915,
+    "tier": 3,
+    "model": "llama3.1:8b",
+    "energyJ": 486.6
+  }
+]
