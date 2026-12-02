@@ -9,6 +9,8 @@ to small models and hard prompts to large ones, using a router cheap enough to r
 **Short answer:** Yes. On our hardware, a CPU-only router cut total generation energy by about 37%
 compared with always using the largest model, and the router itself costs under 10 mJ per prompt.
 
+**Project page:** [maxwell-vanderbeek.me/projects/llm-router](https://maxwell-vanderbeek.me/projects/llm-router/)
+
 ## Team
 
 - **Student researcher:** Max Vanderbeek
