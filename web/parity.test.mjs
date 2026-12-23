@@ -30,3 +30,23 @@ test("score result shape and energy arithmetic", () => {
   assert.ok(Math.abs(r.savedPct - (r.savedJ / r.largestEnergyJ) * 100) < 1e-12);
   assert.equal(router.score("").tier >= 0, true);
 });
+
+test("pruned variants are internally consistent and score", () => {
+  for (const size of [5000, 8000]) {
+    const model = read(`./router-model-${size}.json`);
+    assert.equal(model.vocab.length, size);
+    assert.equal(model.idf.length, size);
+    assert.equal(model.coef.length, size);
+    assert.ok(Number.isFinite(loadRouter(model).score("Prove that sqrt(2) is irrational.").difficulty));
+  }
+});
+
+test("shipped examples match the router", () => {
+  const router = loadRouter(read("./router-model.json"));
+  for (const e of read("./examples.json")) {
+    const out = router.score(e.prompt);
+    assert.ok(Math.abs(out.difficulty - e.difficulty) < 1e-3, e.prompt);
+    assert.equal(out.tier, e.tier);
+    assert.equal(out.model, e.model);
+  }
+});
