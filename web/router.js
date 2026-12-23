@@ -142,7 +142,7 @@ export function loadRouter(model) {
   }
 
   function score(prompt) {
-    const d = difficulty(String(prompt).slice(0, MAX_PROMPT_CHARS));
+    const d = difficulty(String(prompt ?? "").slice(0, MAX_PROMPT_CHARS));
     let tier = 0;
     for (const cut of model.cuts) if (d >= cut) tier++;
     const energyJ = tiers[tier].j;

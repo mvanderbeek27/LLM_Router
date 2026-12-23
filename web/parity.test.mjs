@@ -50,3 +50,10 @@ test("shipped examples match the router", () => {
     assert.equal(out.model, e.model);
   }
 });
+
+test("a missing prompt scores like an empty one", () => {
+  const router = loadRouter(read("./router-model.json"));
+  const empty = router.score("").difficulty;
+  assert.equal(router.score(null).difficulty, empty);
+  assert.equal(router.score(undefined).difficulty, empty);
+});
