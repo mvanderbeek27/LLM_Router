@@ -58,13 +58,21 @@ def split_heldout(sample=None):
     return train_test_split(df, test_size=0.2, random_state=42)
 
 
-def load_or_train(train, retrain):
-    if os.path.exists(CACHE) and not retrain:
-        return joblib.load(CACHE)
+def cache_path(sample):
+    if not sample:
+        return CACHE
+    stem, ext = os.path.splitext(CACHE)
+    return f"{stem}_sample{sample}{ext}"
+
+
+def load_or_train(train, retrain, sample=None):
+    path = cache_path(sample)
+    if os.path.exists(path) and not retrain:
+        return joblib.load(path)
     bundle = router_cli.build_bundle(train["prompt"].tolist(),
                                      train["difficulty"].to_numpy(float))
-    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-    joblib.dump(bundle, CACHE)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    joblib.dump(bundle, path)
     return bundle
 
 
@@ -172,7 +180,7 @@ def main():
     args = ap.parse_args()
 
     train, test = split_heldout(args.sample)
-    bundle = load_or_train(train, args.retrain)
+    bundle = load_or_train(train, args.retrain, args.sample)
     prompts = test["prompt"].tolist()
     labels = test["difficulty"].to_numpy(float)
     preds = predict(bundle, prompts)
