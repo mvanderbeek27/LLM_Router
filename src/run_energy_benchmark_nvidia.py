@@ -65,7 +65,7 @@ def gpu_placement(model):
     try:
         r = requests.get(f"{OLLAMA}/api/ps", timeout=30)
         for m in r.json().get("models", []):
-            if m.get("name", "").startswith(model.split(":")[0]):
+            if m.get("name") == model:
                 total = m.get("size", 0)
                 vram = m.get("size_vram", 0)
                 pct = 100 * vram / total if total else 0
