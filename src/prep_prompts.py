@@ -72,11 +72,9 @@ def main():
 
     # --- stratify by difficulty ---
     df["bin"] = pd.qcut(df["difficulty"], N_BINS, labels=range(N_BINS)).astype(int)
-    sample = (
-        df.groupby("bin", group_keys=False)
-        .apply(lambda g: g.sample(min(PER_BIN, len(g)), random_state=SEED))
-        .reset_index(drop=True)
-    )
+    sample = pd.concat(
+        g.sample(min(PER_BIN, len(g)), random_state=SEED) for _, g in df.groupby("bin")
+    ).reset_index(drop=True)
 
     with open(OUT, "w", encoding="utf-8") as f:
         for i, row in sample.iterrows():
